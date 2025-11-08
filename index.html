@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ترزي ستايل - تفصيل حسب الطلب</title>
+    <link href="https://fonts.googleapis.com/css2?family=Changa:wght@300;400;500;600;700&family=Amiri+Quran&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-beige: #F8F4E3;
+            --secondary-gold: #B8860B;
+            --light-brown: #A0522D;
+            --dark-brown: #5C4033;
+            --text-color: #333;
+            --light-shadow: rgba(0, 0, 0, 0.08);
+            --medium-shadow: rgba(0, 0, 0, 0.15);
+        }
+
+        body {
+            font-family: 'Changa', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--primary-beige);
+            color: var(--text-color);
+            line-height: 1.6;
+            direction: rtl; /* For Arabic */
+            text-align: right; /* For Arabic */
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background-color: #fff;
+            padding: 15px 0;
+            box-shadow: 0 2px 10px var(--light-shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            font-family: 'Amiri Quran', serif; /* Arabic calligraphy style */
+            font-size: 2.2em;
+            font-weight: bold;
+            color: var(--dark-brown);
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 35px;
+            height: 35px;
+            margin-left: 10px; /* Right for RTL */
+            fill: var(--secondary-gold);
+        }
+
+        .nav-links {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+        }
+
+        .nav-links li {
+            margin-right: 25px; /* Right for RTL */
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark-brown);
+            font-weight: 500;
+            font-size: 1.1em;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--secondary-gold);
+        }
+
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+        }
+
+        .menu-toggle span {
+            height: 3px;
+            width: 25px;
+            background-color: var(--dark-brown);
+            margin-bottom: 5px;
+            border-radius: 2px;
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            height: 600px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: #fff;
+            overflow: hidden;
+            border-bottom-left-radius: 30px;
+            border-bottom-right-radius: 30px;
+            margin-bottom: 50px;
+            box-shadow: 0 5px 20px var(--medium-shadow);
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to top, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0.2) 50%, rgba(0,0,0,0.6) 100%);
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            padding: 20px;
+        }
+
+        .hero h1 {
+            font-family: 'Amiri Quran', serif;
+            font-size: 4.5em;
+            margin-bottom: 15px;
+            line-height: 1.2;
+            text-shadow: 2px 2px 5px rgba(0,0,0,0.5);
+        }
+
+        .hero p {
+            font-size: 1.4em;
+            margin-bottom: 30px;
+            font-weight: 300;
+        }
+
+        .hero-button {
+            background-color: var(--secondary-gold);
+            color: #fff;
+            padding: 15px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 1.2em;
+            font-weight: bold;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .hero-button:hover {
+            background-color: #d1a83e;
+            transform: translateY(-2px);
+        }
+
+        /* Sections */
+        section {
+            padding: 60px 0;
+            margin-bottom: 40px;
+        }
+
+        .section-title {
+            font-family: 'Amiri Quran', serif;
+            font-size: 3em;
+            text-align: center;
+            color: var(--light-brown);
+            margin-bottom: 60px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background-color: var(--secondary-gold);
+            border-radius: 2px;
+        }
+
+        /* Services */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px var(--light-shadow);
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 25px var(--medium-shadow);
+        }
+
+        .service-card svg {
+            width: 60px;
+            height: 60px;
+            fill: var(--secondary-gold);
+            margin-bottom: 20px;
+        }
+
+        .service-card h3 {
+            font-family: 'Changa', sans-serif;
+            font-size: 1.8em;
+            color: var(--dark-brown);
+            margin-bottom: 15px;
+        }
+
+        .service-card p {
+            font-size: 1.1em;
+            color: #666;
+        }
+
+        /* Gallery */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .gallery-item {
+            background-color: #fff;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px var(--light-shadow);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 25px var(--medium-shadow);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .gallery-caption {
+            padding: 15px;
+            text-align: center;
+            font-weight: 500;
+            color: var(--dark-brown);
+        }
+
+        /* About Section */
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+            flex-direction: row-reverse; /* Image on right for RTL */
+        }
+
+        .about-text {
+            flex: 1;
+        }
+
+        .about-text h3 {
+            font-family: 'Amiri Quran', serif;
+            font-size: 2.5em;
+            color: var(--dark-brown);
+            margin-bottom: 20px;
+        }
+
+        .about-text p {
+            font-size: 1.2em;
+            color: #555;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        .about-image {
+            flex: 0 0 400px; /* Fixed width for image */
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px var(--medium-shadow);
+        }
+
+        .about-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* Call to Action - Book Appointment */
+        .cta {
+            background-color: var(--light-brown);
+            color: #fff;
+            text-align: center;
+            padding: 80px 0;
+            border-radius: 20px;
+            margin-top: 50px;
+            box-shadow: 0 10px 30px var(--medium-shadow);
+        }
+
+        .cta h2 {
+            font-family: 'Amiri Quran', serif;
+            font-size: 3.5em;
+            margin-bottom: 25px;
+        }
+
+        .cta p {
+            font-size: 1.4em;
+            margin-bottom: 40px;
+            font-weight: 300;
+        }
+
+        .cta-button {
+            background-color: var(--secondary-gold);
+            color: #fff;
+            padding: 18px 50px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 1.3em;
+            font-weight: bold;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        }
+
+        .cta-button:hover {
+            background-color: #d1a83e;
+            transform: translateY(-3px);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark-brown);
+            color: #F8F4E3;
+            padding: 40px 0;
+            text-align: center;
+            margin-top: 80px;
+            border-top-left-radius: 20px;
+            border-top-right-radius: 20px;
+        }
+
+        footer .logo {
+            color: #F8F4E3;
+            margin-bottom: 20px;
+            justify-content: center;
+        }
+
+        footer p {
+            margin: 10px 0;
+            font-size: 1em;
+            opacity: 0.9;
+        }
+
+        .social-links {
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            color: #F8F4E3;
+            font-size: 1.8em;
+            margin: 0 15px;
+            transition: color 0.3s ease;
+        }
+
+        .social-links a:hover {
+            color: var(--secondary-gold);
+        }
+
+        /* Mobile Responsiveness */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .logo {
+                margin-bottom: 15px;
+                font-size: 2em;
+            }
+
+            .nav-links {
+                display: none;
+                width: 100%;
+                flex-direction: column;
+                text-align: center;
+                margin-top: 15px;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .nav-links li {
+                margin: 10px 0;
+            }
+
+            .menu-toggle {
+                display: flex;
+                position: absolute;
+                left: 20px; /* Left for RTL */
+                top: 25px;
+            }
+
+            .hero {
+                height: 500px;
+            }
+
+            .hero h1 {
+                font-size: 3.5em;
+            }
+
+            .hero p {
+                font-size: 1.2em;
+            }
+
+            .section-title {
+                font-size: 2.5em;
+            }
+
+            .services-grid, .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .about-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .about-image {
+                width: 100%;
+                flex: none;
+                margin-top: 30px;
+            }
+
+            .cta h2 {
+                font-size: 2.8em;
+            }
+
+            .cta p {
+                font-size: 1.2em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <a href="#" class="logo">
+                    <svg class="logo-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 16h-1c-1.1 0-2-.9-2-2v-2c0-1.1.9-2 2-2h1c1.1 0 2 .9 2 2v2c0 1.1-.9 2-2 2zm5 0h-1c-1.1 0-2-.9-2-2v-2c0-1.1.9-2 2-2h1c1.1 0 2 .9 2 2v2c0 1.1-.9 2-2 2zM12 4.5c-.83 0-1.5-.67-1.5-1.5S11.17 1.5 12 1.5s1.5.67 1.5 1.5S12.83 4.5 12 4.5zm0 15c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zM7.5 7.5c-.83 0-1.5-.67-1.5-1.5S6.67 4.5 7.5 4.5s1.5.67 1.5 1.5S8.33 7.5 7.5 7.5zM16.5 7.5c-.83 0-1.5-.67-1.5-1.5S15.67 4.5 16.5 4.5s1.5.67 1.5 1.5S17.33 7.5 16.5 7.5z"/>
+                        <circle cx="12" cy="12" r="1.5"/>
+                        <path d="M12 10.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm0 3c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm-4.5 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm9 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/>
+                    </svg>
+                    ترزي ستايل
+                </a>
+                <div class="menu-toggle" id="mobile-menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+                <ul class="nav-links" id="nav-menu">
+                    <li><a href="#hero">الرئيسية</a></li>
+                    <li><a href="#services">خدماتنا</a></li>
+                    <li><a href="#gallery">معرض الأعمال</a></li>
+                    <li><a href="#about">عن الترزي</a></li>
+                    <li><a href="#contact">تواصل معنا</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section id="hero" class="hero">
+            
+            <div class="hero-content">
+                <h1>تفصيل الأناقة، قطعة بقطعة</h1>
+                <p>نقدم لك تجربة فريدة للملابس المصممة خصيصاً لتناسبك تماماً.</p>
+                <a href="#book-appointment" class="hero-button">احجز موعدك الآن</a>
+            </div>
+        </section>
+
+        <section id="services" class="container">
+            <h2 class="section-title">خدماتنا</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17.5 12c-2.48 0-4.5 2.02-4.5 4.5s2.02 4.5 4.5 4.5 4.5-2.02 4.5-4.5-2.02-4.5-4.5-4.5zm-4.5 3h-1c-1.1 0-2-.9-2-2v-2c0-1.1.9-2 2-2h1c1.1 0 2 .9 2 2v2c0 1.1-.9 2-2 2zm5 0h-1c-1.1 0-2-.9-2-2v-2c0-1.1.9-2 2-2h1c1.1 0 2 .9 2 2v2c0 1.1-.9 2-2 2zM9 16.5c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5.67 1.5 1.5 1.5 1.5-.67 1.5-1.5zm0-3c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5.67 1.5 1.5 1.5 1.5-.67 1.5-1.5zM9 10.5c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5.67 1.5 1.5 1.5 1.5-.67 1.5-1.5zm0-3c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5.67 1.5 1.5 1.5 1.5-.67 1.5-1.5zM12 4.5c0-.83-.67-1.5-1.5-1.5S9 3.67 9 4.5s.67 1.5 1.5 1.5S12 5.33 12 4.5zM12 7.5c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5.67 1.5 1.5 1.5 1.5-.67 1.5-1.5z"/></svg>
+                    <h3>تفصيل رجالي</h3>
+                    <p>بدلات أنيقة، قمصان فاخرة، وتصاميم كلاسيكية وعصرية تناسب ذوقك الرفيع.</p>
+                </div>
+                <div class="service-card">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 16h-1c-1.1 0-2-.9-2-2v-2c0-1.1.9-2 2-2h1c1.1 0 2 .9 2 2v2c0 1.1-.9 2-2 2zm5 0h-1c-1.1 0-2-.9-2-2v-2c0-1.1.9-2 2-2h1c1.1 0 2 .9 2 2v2c0 1.1-.9 2-2 2zM12 4.5c-.83 0-1.5-.67-1.5-1.5S11.17 1.5 12 1.5s1.5.67 1.5 1.5S12.83 4.5 12 4.5zm0 15c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zM7.5 7.5c-.83 0-1.5-.67-1.5-1.5S6.67 4.5 7.5 4.5s1.5.67 1.5 1.5S8.33 7.5 7.5 7.5zM16.5 7.5c-.83 0-1.5-.67-1.5-1.5S15.67 4.5 16.5 4.5s1.5.67 1.5 1.5S17.33 7.5 16.5 7.5z"/><circle cx="12" cy="12" r="1.5"/><path d="M12 10.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm0 3c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm-4.5 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm9 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/></svg>
+                    <h3>تفصيل نسائي</h3>
+                    <p>فساتين سهرة، أزياء يومية، وتصاميم مبتكرة تبرز جمالك وأنوثتك.</p>
+                </div>
+                <div class="service-card">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 19H5V5h14v14zm-2-9c0-.55-.45-1-1-1H8c-.55 0-1 .45-1 1v2c0 .55.45 1 1 1h8c.55 0 1-.45 1-1v-2zM9 11h6v-1H9v1zm-2 4h10v-2H7v2zM15 15v-2h-2v2h2zm-4 0v-2H9v2h2z"/></svg>
+                    <h3>تعديلات الملابس</h3>
+                    <p>خدمات تعديل وتصليح احترافية لملابسك المفضلة، لتناسبك تماماً.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="gallery" class="container">
+            <h2 class="section-title">معرض أعمالنا</h2>
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    
+                    <div class="gallery-caption">بدلة رجالية كلاسيكية</div>
+                </div>
+                <div class="gallery-item">
+                    
+                    <div class="gallery-caption">فستان سهرة مطرز</div>
+                </div>
+                <div class="gallery-item">
+                    
+                    <div class="gallery-caption">عباية عصرية</div>
+                </div>
+                <div class="gallery-item">
+                    
+                    <div class="gallery-caption">قميص رجالي مصمم يدوياً</div>
+                </div>
+                <div class="gallery-item">
+                    
+                    <div class="gallery-caption">جاكيت نسائي أنيق</div>
+                </div>
+                <div class="gallery-item">
+                    
+                    <div class="gallery-caption">تفصيل فستان زفاف</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="container">
+            <h2 class="section-title">عن الترزي</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>شغف الحياكة والدقة</h3>
+                    <p>في "ترزي ستايل"، نفخر بتقديم أجود خدمات التفصيل والخياطة اليدوية. بلمسة من الأصالة والعصرية، نحول الأقمشة إلى قطع فنية تعبر عن شخصيتك وأناقتك.</p>
+                    <p>خبرة طويلة وشغف لا ينتهي بالتفاصيل الدقيقة، نضمن لك جودة لا مثيل لها وتصميماً يحقق رؤيتك. كل قطعة نبتكرها هي قصة إبداع، مصممة بعناية فائقة وحب للحرفة.</p>
+                </div>
+                <div class="about-image">
+                    
+                </div>
+            </div>
+        </section>
+
+        <section id="book-appointment" class="cta container">
+            <h2>جاهز لقطعتك الفريدة؟</h2>
+            <p>احجز موعداً لاستشارة مجانية ودعنا نبدأ في تصميم ملابسك المثالية.</p>
+            <a href="#" class="cta-button">احجز موعدك</a>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <a href="#" class="logo">
+                <svg class="logo-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 16h-1c-1.1 0-2-.9-2-2v-2c0-1.1.9-2 2-2h1c1.1 0 2 .9 2 2v2c0 1.1-.9 2-2 2zm5 0h-1c-1.1 0-2-.9-2-2v-2c0-1.1.9-2 2-2h1c1.1 0 2 .9 2 2v2c0 1.1-.9 2-2 2zM12 4.5c-.83 0-1.5-.67-1.5-1.5S11.17 1.5 12 1.5s1.5.67 1.5 1.5S12.83 4.5 12 4.5zm0 15c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zM7.5 7.5c-.83 0-1.5-.67-1.5-1.5S6.67 4.5 7.5 4.5s1.5.67 1.5 1.5S8.33 7.5 7.5 7.5zM16.5 7.5c-.83 0-1.5-.67-1.5-1.5S15.67 4.5 16.5 4.5s1.5.67 1.5 1.5S17.33 7.5 16.5 7.5z"/>
+                    <circle cx="12" cy="12" r="1.5"/>
+                    <path d="M12 10.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm0 3c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5
